@@ -1,0 +1,1499 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Marina's Kitchen - Premium catering services for weddings, corporate events, and private celebrations. Elevating every event with unforgettable flavors.">
+    <meta name="keywords" content="premium catering, wedding catering, corporate events, luxury catering, private chef, buffet services">
+    <title>MARINA'S KITCHEN | Premium Event Catering Services</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- GSAP for Animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        gold: {
+                            100: '#F9F1D8',
+                            200: '#F0DEAA',
+                            300: '#E6CB7D',
+                            400: '#DDB850',
+                            500: '#D4A532',
+                            600: '#AA8428',
+                            700: '#80631E',
+                            800: '#554214',
+                            900: '#2B210A',
+                        },
+                        burgundy: {
+                            50: '#FDF2F4',
+                            100: '#FCE7EB',
+                            200: '#F8D0D9',
+                            300: '#F2A9BA',
+                            400: '#E97595',
+                            500: '#DC4D73',
+                            600: '#C92D5A',
+                            700: '#A82047',
+                            800: '#8D1E40',
+                            900: '#791C3B',
+                            950: '#450A1F',
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['Cormorant Garamond', 'serif'],
+                        sans: ['Montserrat', 'sans-serif'],
+                    },
+                    backgroundImage: {
+                        'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
+                        'hero-pattern': "linear-gradient(to bottom, rgba(0,0,0,0.3), rgba(0,0,0,0.7))",
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        /* Custom Styles */
+        .text-shadow {
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+        
+        .gold-gradient-text {
+            background: linear-gradient(135deg, #D4A532 0%, #F0DEAA 50%, #D4A532 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .gold-border-gradient {
+            border-image: linear-gradient(135deg, #D4A532, #F0DEAA, #D4A532) 1;
+        }
+        
+        .hover-lift {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .hover-lift:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        }
+        
+        .image-reveal {
+            clip-path: polygon(0 0, 100% 0, 100% 0, 0 0);
+            transition: clip-path 1s ease;
+        }
+        
+        .image-reveal.revealed {
+            clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+        }
+        
+        .nav-scrolled {
+            background: rgba(0, 0, 0, 0.95);
+            backdrop-filter: blur(10px);
+            padding-top: 1rem !important;
+            padding-bottom: 1rem !important;
+        }
+        
+        .service-card {
+            background: linear-gradient(145deg, #ffffff 0%, #f9f9f9 100%);
+            border: 1px solid rgba(212, 165, 50, 0.2);
+        }
+        
+        .service-card:hover {
+            border-color: rgba(212, 165, 50, 0.6);
+        }
+        
+        .menu-item {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .menu-item::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #D4A532, transparent);
+            transform: translateX(-100%);
+            transition: transform 0.6s ease;
+        }
+        
+        .menu-item:hover::after {
+            transform: translateX(100%);
+        }
+        
+        .testimonial-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(212, 165, 50, 0.1);
+            backdrop-filter: blur(10px);
+        }
+        
+        .input-field {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(212, 165, 50, 0.2);
+            transition: all 0.3s ease;
+        }
+        
+        .input-field:focus {
+            border-color: #D4A532;
+            background: rgba(255, 255, 255, 0.1);
+            outline: none;
+        }
+        
+        .whatsapp-float {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        
+        .parallax-bg {
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+        
+        @media (max-width: 768px) {
+            .parallax-bg {
+                background-attachment: scroll;
+            }
+        }
+        
+        /* Loader */
+        .loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #000;
+            z-index: 9999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 0.5s ease;
+        }
+        
+        .loader.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+        
+        .loader-text {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2rem;
+            color: #D4A532;
+            letter-spacing: 0.2em;
+            animation: fadeInOut 2s infinite;
+        }
+        
+        @keyframes fadeInOut {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+    </style>
+</head>
+<body class="font-sans text-gray-800 bg-white antialiased overflow-x-hidden">
+
+    <!-- Loader -->
+    <div class="loader" id="loader">
+        <div class="loader-text">MARINA'S KITCHEN</div>
+    </div>
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 py-6 px-4 lg:px-12 bg-gradient-to-b from-black/70 to-transparent">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <a href="#" class="flex items-center gap-3 group">
+                <div class="w-10 h-10 border-2 border-gold-400 rounded-full flex items-center justify-center group-hover:bg-gold-400 transition-colors duration-300">
+                    <i data-lucide="crown" class="w-5 h-5 text-gold-400 group-hover:text-black transition-colors duration-300"></i>
+                </div>
+                <div class="flex flex-col">
+                    <span class="font-serif text-xl text-white font-bold tracking-wider">MARINA'S KITCHEN</span>
+                    <span class="text-xs text-gold-400 tracking-[0.3em] uppercase">Catering</span>
+                </div>
+            </a>
+            
+            <div class="hidden lg:flex items-center gap-8">
+                <a href="#about" class="text-white/90 hover:text-gold-400 transition-colors text-sm tracking-widest uppercase font-medium">About</a>
+                <a href="#services" class="text-white/90 hover:text-gold-400 transition-colors text-sm tracking-widest uppercase font-medium">Services</a>
+                <a href="#menu" class="text-white/90 hover:text-gold-400 transition-colors text-sm tracking-widest uppercase font-medium">Menu</a>
+                <a href="#gallery" class="text-white/90 hover:text-gold-400 transition-colors text-sm tracking-widest uppercase font-medium">Gallery</a>
+                <a href="#pricing" class="text-white/90 hover:text-gold-400 transition-colors text-sm tracking-widest uppercase font-medium">Pricing</a>
+                <a href="#contact" class="px-6 py-3 bg-gold-500 text-black font-semibold rounded-sm hover:bg-gold-400 transition-all transform hover:scale-105 text-sm tracking-wider uppercase">
+                    Book Now
+                </a>
+            </div>
+            
+            <button id="mobile-menu-btn" class="lg:hidden text-white">
+                <i data-lucide="menu" class="w-8 h-8"></i>
+            </button>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden lg:hidden absolute top-full left-0 w-full bg-black/95 backdrop-blur-lg border-t border-gold-500/20">
+            <div class="flex flex-col p-6 gap-4">
+                <a href="#about" class="text-white py-2 border-b border-white/10 hover:text-gold-400 transition-colors">About Us</a>
+                <a href="#services" class="text-white py-2 border-b border-white/10 hover:text-gold-400 transition-colors">Services</a>
+                <a href="#menu" class="text-white py-2 border-b border-white/10 hover:text-gold-400 transition-colors">Menu</a>
+                <a href="#gallery" class="text-white py-2 border-b border-white/10 hover:text-gold-400 transition-colors">Gallery</a>
+                <a href="#pricing" class="text-white py-2 border-b border-white/10 hover:text-gold-400 transition-colors">Pricing</a>
+                <a href="#contact" class="mt-4 px-6 py-3 bg-gold-500 text-black text-center font-semibold rounded-sm">Book Consultation</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative h-screen min-h-[700px] flex items-center justify-center overflow-hidden">
+        <!-- Background Image with Parallax -->
+        <div class="absolute inset-0 z-0">
+            <img src="https://kimi-web-img.moonshot.cn/img/brownbrotherscatering.com/87283ea5cd0ad5a9f493d360df80981bc0e73ffe.jpg" 
+                 alt="Luxury Catering Setup" 
+                 class="w-full h-full object-cover scale-110" 
+                 id="hero-image">
+            <div class="absolute inset-0 bg-gradient-to-b from-black/60 via-black/40 to-black/80"></div>
+        </div>
+        
+        <!-- Content -->
+        <div class="relative z-10 text-center px-4 max-w-5xl mx-auto">
+            <div class="mb-6 overflow-hidden">
+                <p class="text-gold-400 text-sm md:text-base tracking-[0.4em] uppercase font-medium opacity-0 translate-y-10" id="hero-subtitle">
+                    Premium Catering Services
+                </p>
+            </div>
+            
+            <h1 class="font-serif text-5xl md:text-7xl lg:text-8xl text-white font-bold leading-tight mb-8 text-shadow opacity-0 translate-y-10" id="hero-title">
+                Elevating Every Event<br>
+                <span class="gold-gradient-text italic">with Unforgettable Flavors</span>
+            </h1>
+            
+            <p class="text-white/80 text-lg md:text-xl max-w-2xl mx-auto mb-12 font-light leading-relaxed opacity-0 translate-y-10" id="hero-text">
+                From intimate gatherings to grand celebrations, we craft culinary experiences that delight the senses and create lasting memories.
+            </p>
+            
+            <div class="flex flex-col sm:flex-row gap-4 justify-center items-center opacity-0 translate-y-10" id="hero-buttons">
+                <a href="#contact" class="px-8 py-4 bg-gold-500 text-black font-semibold rounded-sm hover:bg-gold-400 transition-all transform hover:scale-105 flex items-center gap-2 group">
+                    <span>Book Consultation</span>
+                    <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+                </a>
+                <a href="#menu" class="px-8 py-4 border-2 border-white text-white font-semibold rounded-sm hover:bg-white hover:text-black transition-all flex items-center gap-2">
+                    <span>View Menu</span>
+                    <i data-lucide="utensils" class="w-4 h-4"></i>
+                </a>
+            </div>
+        </div>
+        
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <i data-lucide="chevron-down" class="w-8 h-8 text-gold-400"></i>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-24 bg-white relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-96 h-96 bg-gold-100/30 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 lg:px-12">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div class="relative reveal-left">
+                    <div class="relative z-10">
+                        <img src="https://kimi-web-img.moonshot.cn/img/thumbs.dreamstime.com/d285a412545c833465d402205a7f7c19847edf9a.jpg" 
+                             alt="Chef preparing gourmet meal" 
+                             class="w-full h-[600px] object-cover rounded-sm shadow-2xl">
+                    </div>
+                    <div class="absolute -bottom-6 -right-6 w-full h-full border-2 border-gold-400 rounded-sm z-0"></div>
+                    <div class="absolute -top-6 -left-6 w-24 h-24 bg-burgundy-900 rounded-sm z-20 flex items-center justify-center">
+                        <span class="text-gold-400 font-serif text-4xl font-bold">15+</span>
+                    </div>
+                    <div class="absolute top-12 -left-12 bg-white p-4 shadow-xl z-20 rounded-sm">
+                        <p class="text-sm font-semibold text-gray-800">Years of</p>
+                        <p class="text-gold-600 font-serif text-xl">Excellence</p>
+                    </div>
+                </div>
+                
+                <div class="reveal-right">
+                    <p class="text-gold-600 text-sm tracking-[0.3em] uppercase font-semibold mb-4">Our Story</p>
+                    <h2 class="font-serif text-4xl md:text-5xl text-gray-900 font-bold mb-6 leading-tight">
+                        Crafting Culinary Excellence<br>
+                        <span class="text-burgundy-800 italic">Since 2019</span>
+                    </h2>
+                    
+                    <div class="space-y-6 text-gray-600 leading-relaxed">
+                        <p>
+                            At MARINA'S KITCHEN, we believe that exceptional food is the heart of every memorable celebration. Founded by Executive Chef Marcus Sterling, our journey began with a simple mission: to transform ordinary events into extraordinary culinary experiences.
+                        </p>
+                        <p>
+                            Our team of award-winning chefs combines classical techniques with innovative flavors, using only the freshest locally-sourced ingredients. From intimate dinner parties to lavish weddings serving 500 guests, we approach every event with the same dedication to perfection.
+                        </p>
+                        <p>
+                            What sets us apart is our unwavering commitment to hygiene, professionalism, and personalized service. We don't just cater events; we curate experiences that reflect your unique vision and exceed your expectations.
+                        </p>
+                    </div>
+                    
+                    <div class="grid grid-cols-3 gap-8 mt-10 pt-10 border-t border-gray-200">
+                        <div class="text-center">
+                            <span class="block font-serif text-3xl text-burgundy-800 font-bold">500+</span>
+                            <span class="text-sm text-gray-500 uppercase tracking-wider">Events Catered</span>
+                        </div>
+                        <div class="text-center">
+                            <span class="block font-serif text-3xl text-burgundy-800 font-bold">50+</span>
+                            <span class="text-sm text-gray-500 uppercase tracking-wider">Expert Chefs</span>
+                        </div>
+                        <div class="text-center">
+                            <span class="block font-serif text-3xl text-burgundy-800 font-bold">100%</span>
+                            <span class="text-sm text-gray-500 uppercase tracking-wider">Satisfaction</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-24 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 lg:px-12">
+            <div class="text-center mb-16 reveal-up">
+                <p class="text-gold-600 text-sm tracking-[0.3em] uppercase font-semibold mb-4">What We Offer</p>
+                <h2 class="font-serif text-4xl md:text-5xl text-gray-900 font-bold mb-4">Our Premium Services</h2>
+                <div class="w-24 h-1 bg-gold-400 mx-auto"></div>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Wedding Catering -->
+                <div class="service-card p-8 rounded-sm hover-lift group cursor-pointer reveal-up">
+                    <div class="w-16 h-16 bg-burgundy-900 rounded-full flex items-center justify-center mb-6 group-hover:bg-gold-500 transition-colors duration-300">
+                        <i data-lucide="heart" class="w-8 h-8 text-gold-400 group-hover:text-black transition-colors"></i>
+                    </div>
+                    <h3 class="font-serif text-2xl font-bold text-gray-900 mb-3">Wedding Catering</h3>
+                    <p class="text-gray-600 mb-4 leading-relaxed">
+                        Make your special day unforgettable with bespoke wedding menus, from elegant plated dinners to lavish buffet spreads tailored to your love story.
+                    </p>
+                    <a href="#contact" class="text-gold-600 font-semibold flex items-center gap-2 group-hover:gap-3 transition-all">
+                        Learn More <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </a>
+                </div>
+                
+                <!-- Corporate Events -->
+                <div class="service-card p-8 rounded-sm hover-lift group cursor-pointer reveal-up" style="transition-delay: 0.1s">
+                    <div class="w-16 h-16 bg-burgundy-900 rounded-full flex items-center justify-center mb-6 group-hover:bg-gold-500 transition-colors duration-300">
+                        <i data-lucide="briefcase" class="w-8 h-8 text-gold-400 group-hover:text-black transition-colors"></i>
+                    </div>
+                    <h3 class="font-serif text-2xl font-bold text-gray-900 mb-3">Corporate Events</h3>
+                    <p class="text-gray-600 mb-4 leading-relaxed">
+                        Impress clients and colleagues with sophisticated corporate dining experiences, from boardroom lunches to gala dinners and product launches.
+                    </p>
+                    <a href="#contact" class="text-gold-600 font-semibold flex items-center gap-2 group-hover:gap-3 transition-all">
+                        Learn More <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </a>
+                </div>
+                
+                <!-- Private Parties -->
+                <div class="service-card p-8 rounded-sm hover-lift group cursor-pointer reveal-up" style="transition-delay: 0.2s">
+                    <div class="w-16 h-16 bg-burgundy-900 rounded-full flex items-center justify-center mb-6 group-hover:bg-gold-500 transition-colors duration-300">
+                        <i data-lucide="wine" class="w-8 h-8 text-gold-400 group-hover:text-black transition-colors"></i>
+                    </div>
+                    <h3 class="font-serif text-2xl font-bold text-gray-900 mb-3">Private Parties</h3>
+                    <p class="text-gray-600 mb-4 leading-relaxed">
+                        From milestone birthdays to anniversary celebrations, we create intimate dining experiences that bring people together over exceptional food.
+                    </p>
+                    <a href="#contact" class="text-gold-600 font-semibold flex items-center gap-2 group-hover:gap-3 transition-all">
+                        Learn More <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </a>
+                </div>
+                
+                <!-- Outdoor & BBQ -->
+                <div class="service-card p-8 rounded-sm hover-lift group cursor-pointer reveal-up">
+                    <div class="w-16 h-16 bg-burgundy-900 rounded-full flex items-center justify-center mb-6 group-hover:bg-gold-500 transition-colors duration-300">
+                        <i data-lucide="flame" class="w-8 h-8 text-gold-400 group-hover:text-black transition-colors"></i>
+                    </div>
+                    <h3 class="font-serif text-2xl font-bold text-gray-900 mb-3">Outdoor & BBQ Catering</h3>
+                    <p class="text-gray-600 mb-4 leading-relaxed">
+                        Premium BBQ experiences featuring artisanal smoked meats, fresh seafood, and farm-to-table sides for garden parties and outdoor celebrations.
+                    </p>
+                    <a href="#contact" class="text-gold-600 font-semibold flex items-center gap-2 group-hover:gap-3 transition-all">
+                        Learn More <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </a>
+                </div>
+                
+                <!-- Buffet Services -->
+                <div class="service-card p-8 rounded-sm hover-lift group cursor-pointer reveal-up" style="transition-delay: 0.1s">
+                    <div class="w-16 h-16 bg-burgundy-900 rounded-full flex items-center justify-center mb-6 group-hover:bg-gold-500 transition-colors duration-300">
+                        <i data-lucide="utensils-crossed" class="w-8 h-8 text-gold-400 group-hover:text-black transition-colors"></i>
+                    </div>
+                    <h3 class="font-serif text-2xl font-bold text-gray-900 mb-3">Buffet & Plated Services</h3>
+                    <p class="text-gray-600 mb-4 leading-relaxed">
+                        Choose between interactive buffet stations or elegant plated service, each executed with precision and presented with artistic flair.
+                    </p>
+                    <a href="#contact" class="text-gold-600 font-semibold flex items-center gap-2 group-hover:gap-3 transition-all">
+                        Learn More <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </a>
+                </div>
+                
+                <!-- Custom Menus -->
+                <div class="service-card p-8 rounded-sm hover-lift group cursor-pointer reveal-up" style="transition-delay: 0.2s">
+                    <div class="w-16 h-16 bg-burgundy-900 rounded-full flex items-center justify-center mb-6 group-hover:bg-gold-500 transition-colors duration-300">
+                        <i data-lucide="sparkles" class="w-8 h-8 text-gold-400 group-hover:text-black transition-colors"></i>
+                    </div>
+                    <h3 class="font-serif text-2xl font-bold text-gray-900 mb-3">Custom Menu Design</h3>
+                    <p class="text-gray-600 mb-4 leading-relaxed">
+                        Dietary restrictions? Thematic requirements? Our chefs specialize in creating custom menus that accommodate all preferences without compromising taste.
+                    </p>
+                    <a href="#contact" class="text-gold-600 font-semibold flex items-center gap-2 group-hover:gap-3 transition-all">
+                        Learn More <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Signature Menu Preview -->
+    <section id="menu" class="py-24 bg-burgundy-950 text-white relative overflow-hidden">
+        <div class="absolute inset-0 opacity-10">
+            <div class="absolute top-0 left-0 w-full h-full" style="background-image: radial-gradient(circle at 20% 50%, #D4A532 1px, transparent 1px); background-size: 50px 50px;"></div>
+        </div>
+        
+        <div class="max-w-7xl mx-auto px-4 lg:px-12 relative z-10">
+            <div class="text-center mb-16 reveal-up">
+                <p class="text-gold-400 text-sm tracking-[0.3em] uppercase font-semibold mb-4">Culinary Excellence</p>
+                <h2 class="font-serif text-4xl md:text-5xl font-bold mb-4">Signature Menu</h2>
+                <div class="w-24 h-1 bg-gold-400 mx-auto mb-6"></div>
+                <p class="text-white/70 max-w-2xl mx-auto">A glimpse into our carefully curated selections. Each dish is prepared with premium ingredients and artistic presentation.</p>
+            </div>
+            
+            <!-- Menu Categories -->
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
+                <button onclick="filterMenu('starters')" class="menu-filter active px-6 py-4 border border-gold-500/30 rounded-sm hover:bg-gold-500 hover:text-black transition-all text-gold-400 font-semibold tracking-wider uppercase text-sm" data-category="starters">
+                    Starters
+                </button>
+                <button onclick="filterMenu('mains')" class="menu-filter px-6 py-4 border border-gold-500/30 rounded-sm hover:bg-gold-500 hover:text-black transition-all text-gold-400 font-semibold tracking-wider uppercase text-sm" data-category="mains">
+                    Main Course
+                </button>
+                <button onclick="filterMenu('desserts')" class="menu-filter px-6 py-4 border border-gold-500/30 rounded-sm hover:bg-gold-500 hover:text-black transition-all text-gold-400 font-semibold tracking-wider uppercase text-sm" data-category="desserts">
+                    Desserts
+                </button>
+                <button onclick="filterMenu('beverages')" class="menu-filter px-6 py-4 border border-gold-500/30 rounded-sm hover:bg-gold-500 hover:text-black transition-all text-gold-400 font-semibold tracking-wider uppercase text-sm" data-category="beverages">
+                    Beverages
+                </button>
+            </div>
+            
+            <!-- Menu Items Grid -->
+            <div id="menu-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Starters -->
+                <div class="menu-item group cursor-pointer reveal-up" data-category="starters">
+                    <div class="relative overflow-hidden rounded-sm mb-4">
+                        <img src="https://kimi-web-img.moonshot.cn/img/images.squarespace-cdn.com/1d25272470451c0c6e8e18b9793518d1f8c98c2d.jpg" 
+                             alt="Seared Scallops" 
+                             class="w-full h-64 object-cover transform group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                            <span class="px-4 py-2 bg-gold-500 text-black font-semibold rounded-sm">View Details</span>
+                        </div>
+                    </div>
+                    <div class="flex justify-between items-start mb-2">
+                        <h3 class="font-serif text-xl font-bold text-gold-100">Seared Scallops</h3>
+                        <span class="text-gold-400 font-serif text-xl">$24</span>
+                    </div>
+                    <p class="text-white/60 text-sm">Cauliflower purée, crispy pancetta, lemon butter sauce</p>
+                </div>
+                
+                <div class="menu-item group cursor-pointer reveal-up" data-category="starters" style="transition-delay: 0.1s">
+                    <div class="relative overflow-hidden rounded-sm mb-4">
+                        <img src="https://kimi-web-img.moonshot.cn/img/www.bonsoircaterers.com/9fc6461cf7a33026755893e19fc778880709c763.jpg" 
+                             alt="Artisan Charcuterie" 
+                             class="w-full h-64 object-cover transform group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                            <span class="px-4 py-2 bg-gold-500 text-black font-semibold rounded-sm">View Details</span>
+                        </div>
+                    </div>
+                    <div class="flex justify-between items-start mb-2">
+                        <h3 class="font-serif text-xl font-bold text-gold-100">Artisan Charcuterie</h3>
+                        <span class="text-gold-400 font-serif text-xl">$18</span>
+                    </div>
+                    <p class="text-white/60 text-sm">Cured meats, aged cheeses, house preserves, artisan crackers</p>
+                </div>
+                
+                <div class="menu-item group cursor-pointer reveal-up" data-category="starters" style="transition-delay: 0.2s">
+                    <div class="relative overflow-hidden rounded-sm mb-4">
+                        <img src="https://kimi-web-img.moonshot.cn/img/www.theplatteringco.com/ba4020914694d2828c5f05d064ff38d466b23365.webp" 
+                             alt="Bruschetta Trio" 
+                             class="w-full h-64 object-cover transform group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                            <span class="px-4 py-2 bg-gold-500 text-black font-semibold rounded-sm">View Details</span>
+                        </div>
+                    </div>
+                    <div class="flex justify-between items-start mb-2">
+                        <h3 class="font-serif text-xl font-bold text-gold-100">Bruschetta Trio</h3>
+                        <span class="text-gold-400 font-serif text-xl">$16</span>
+                    </div>
+                    <p class="text-white/60 text-sm">Whipped ricotta, tomato basil, mushroom truffle</p>
+                </div>
+                
+                <!-- Mains -->
+                <div class="menu-item group cursor-pointer hidden" data-category="mains">
+                    <div class="relative overflow-hidden rounded-sm mb-4">
+                        <img src="https://kimi-web-img.moonshot.cn/img/serendipityfood.com/2e4825394f3e76239787a5aef58c80b3a236de85.jpg" 
+                             alt="Herb-Crusted Lamb" 
+                             class="w-full h-64 object-cover transform group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                            <span class="px-4 py-2 bg-gold-500 text-black font-semibold rounded-sm">View Details</span>
+                        </div>
+                    </div>
+                    <div class="flex justify-between items-start mb-2">
+                        <h3 class="font-serif text-xl font-bold text-gold-100">Herb-Crusted Lamb Rack</h3>
+                        <span class="text-gold-400 font-serif text-xl">$48</span>
+                    </div>
+                    <p class="text-white/60 text-sm">Rosemary jus, fondant potatoes, seasonal vegetables</p>
+                </div>
+                
+                <div class="menu-item group cursor-pointer hidden" data-category="mains">
+                    <div class="relative overflow-hidden rounded-sm mb-4">
+                        <img src="https://kimi-web-img.moonshot.cn/img/www.metrocatering.com/d488a828b093a4c5a01c579ed81ae95a04964d81.jpg" 
+                             alt="Wagyu Beef" 
+                             class="w-full h-64 object-cover transform group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                            <span class="px-4 py-2 bg-gold-500 text-black font-semibold rounded-sm">View Details</span>
+                        </div>
+                    </div>
+                    <div class="flex justify-between items-start mb-2">
+                        <h3 class="font-serif text-xl font-bold text-gold-100">Wagyu Beef Tenderloin</h3>
+                        <span class="text-gold-400 font-serif text-xl">$65</span>
+                    </div>
+                    <p class="text-white/60 text-sm">Red wine reduction, truffle mash, asparagus</p>
+                </div>
+                
+                <div class="menu-item group cursor-pointer hidden" data-category="mains">
+                    <div class="relative overflow-hidden rounded-sm mb-4">
+                        <img src="https://kimi-web-img.moonshot.cn/img/www.cookedgoosecatering.com/ba941265a5d224a848acab0c64a175e4030cfadf.jpg" 
+                             alt="Seafood Platter" 
+                             class="w-full h-64 object-cover transform group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                            <span class="px-4 py-2 bg-gold-500 text-black font-semibold rounded-sm">View Details</span>
+                        </div>
+                    </div>
+                    <div class="flex justify-between items-start mb-2">
+                        <h3 class="font-serif text-xl font-bold text-gold-100">Mediterranean Seafood</h3>
+                        <span class="text-gold-400 font-serif text-xl">$52</span>
+                    </div>
+                    <p class="text-white/60 text-sm">Saffron risotto, grilled octopus, prawns, mussels</p>
+                </div>
+                
+                <!-- Desserts -->
+                <div class="menu-item group cursor-pointer hidden" data-category="desserts">
+                    <div class="relative overflow-hidden rounded-sm mb-4">
+                        <img src="https://kimi-web-img.moonshot.cn/img/img1.wsimg.com/c44263f62f34453885fcdc261d986c8f65b78014.png" 
+                             alt="Dessert Selection" 
+                             class="w-full h-64 object-cover transform group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                            <span class="px-4 py-2 bg-gold-500 text-black font-semibold rounded-sm">View Details</span>
+                        </div>
+                    </div>
+                    <div class="flex justify-between items-start mb-2">
+                        <h3 class="font-serif text-xl font-bold text-gold-100">Chocolate Fondant</h3>
+                        <span class="text-gold-400 font-serif text-xl">$14</span>
+                    </div>
+                    <p class="text-white/60 text-sm">Molten center, vanilla bean ice cream, berry compote</p>
+                </div>
+                
+                <div class="menu-item group cursor-pointer hidden" data-category="desserts">
+                    <div class="relative overflow-hidden rounded-sm mb-4">
+                        <img src="https://kimi-web-img.moonshot.cn/img/img1.wsimg.com/c44263f62f34453885fcdc261d986c8f65b78014.png" 
+                             alt="Dessert Table" 
+                             class="w-full h-64 object-cover transform group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                            <span class="px-4 py-2 bg-gold-500 text-black font-semibold rounded-sm">View Details</span>
+                        </div>
+                    </div>
+                    <div class="flex justify-between items-start mb-2">
+                        <h3 class="font-serif text-xl font-bold text-gold-100">Crème Brûlée Trio</h3>
+                        <span class="text-gold-400 font-serif text-xl">$12</span>
+                    </div>
+                    <p class="text-white/60 text-sm">Vanilla, lavender, and passion fruit variations</p>
+                </div>
+                
+                <div class="menu-item group cursor-pointer hidden" data-category="desserts">
+                    <div class="relative overflow-hidden rounded-sm mb-4">
+                        <img src="https://kimi-web-img.moonshot.cn/img/img1.wsimg.com/c44263f62f34453885fcdc261d986c8f65b78014.png" 
+                             alt="Wedding Cake" 
+                             class="w-full h-64 object-cover transform group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                            <span class="px-4 py-2 bg-gold-500 text-black font-semibold rounded-sm">View Details</span>
+                        </div>
+                    </div>
+                    <div class="flex justify-between items-start mb-2">
+                        <h3 class="font-serif text-xl font-bold text-gold-100">Artisan Cheesecake</h3>
+                        <span class="text-gold-400 font-serif text-xl">$13</span>
+                    </div>
+                    <p class="text-white/60 text-sm">New York style, salted caramel, macadamia crust</p>
+                </div>
+                
+                <!-- Beverages -->
+                <div class="menu-item group cursor-pointer hidden" data-category="beverages">
+                    <div class="relative overflow-hidden rounded-sm mb-4 bg-gray-800 flex items-center justify-center h-64">
+                        <i data-lucide="wine" class="w-16 h-16 text-gold-400"></i>
+                    </div>
+                    <div class="flex justify-between items-start mb-2">
+                        <h3 class="font-serif text-xl font-bold text-gold-100">Premium Wine Selection</h3>
+                        <span class="text-gold-400 font-serif text-xl">$15/glass</span>
+                    </div>
+                    <p class="text-white/60 text-sm">Curated selection of Old and New World wines</p>
+                </div>
+                
+                <div class="menu-item group cursor-pointer hidden" data-category="beverages">
+                    <div class="relative overflow-hidden rounded-sm mb-4 bg-gray-800 flex items-center justify-center h-64">
+                        <i data-lucide="coffee" class="w-16 h-16 text-gold-400"></i>
+                    </div>
+                    <div class="flex justify-between items-start mb-2">
+                        <h3 class="font-serif text-xl font-bold text-gold-100">Artisan Coffee Bar</h3>
+                        <span class="text-gold-400 font-serif text-xl">$8/person</span>
+                    </div>
+                    <p class="text-white/60 text-sm">Specialty coffees, teas, and hot chocolate station</p>
+                </div>
+                
+                <div class="menu-item group cursor-pointer hidden" data-category="beverages">
+                    <div class="relative overflow-hidden rounded-sm mb-4 bg-gray-800 flex items-center justify-center h-64">
+                        <i data-lucide="glass-water" class="w-16 h-16 text-gold-400"></i>
+                    </div>
+                    <div class="flex justify-between items-start mb-2">
+                        <h3 class="font-serif text-xl font-bold text-gold-100">Signature Cocktails</h3>
+                        <span class="text-gold-400 font-serif text-xl">$16</span>
+                    </div>
+                    <p class="text-white/60 text-sm">Custom crafted cocktails tailored to your event theme</p>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12">
+                <a href="#contact" class="inline-flex items-center gap-2 px-8 py-4 border-2 border-gold-400 text-gold-400 font-semibold rounded-sm hover:bg-gold-400 hover:text-black transition-all">
+                    <span>View Full Menu</span>
+                    <i data-lucide="download" class="w-4 h-4"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 lg:px-12">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div class="reveal-left">
+                    <p class="text-gold-600 text-sm tracking-[0.3em] uppercase font-semibold mb-4">The MARINA'S KITCHEN Difference</p>
+                    <h2 class="font-serif text-4xl md:text-5xl text-gray-900 font-bold mb-6">Why Choose Us</h2>
+                    <p class="text-gray-600 mb-8 leading-relaxed">
+                        We combine culinary artistry with impeccable service to deliver experiences that exceed expectations. Here's what makes us the preferred choice for discerning clients.
+                    </p>
+                    
+                    <div class="space-y-6">
+                        <div class="flex gap-4 items-start group">
+                            <div class="w-12 h-12 bg-gold-100 rounded-full flex items-center justify-center flex-shrink-0 group-hover:bg-gold-500 transition-colors">
+                                <i data-lucide="chef-hat" class="w-6 h-6 text-gold-600 group-hover:text-white transition-colors"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-serif text-xl font-bold text-gray-900 mb-1">Award-Winning Chefs</h3>
+                                <p class="text-gray-600 text-sm">Our culinary team brings Michelin-star experience and creative innovation to every dish.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex gap-4 items-start group">
+                            <div class="w-12 h-12 bg-gold-100 rounded-full flex items-center justify-center flex-shrink-0 group-hover:bg-gold-500 transition-colors">
+                                <i data-lucide="leaf" class="w-6 h-6 text-gold-600 group-hover:text-white transition-colors"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-serif text-xl font-bold text-gray-900 mb-1">Farm-to-Table Fresh</h3>
+                                <p class="text-gray-600 text-sm">We source ingredients daily from local organic farms and premium suppliers.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex gap-4 items-start group">
+                            <div class="w-12 h-12 bg-gold-100 rounded-full flex items-center justify-center flex-shrink-0 group-hover:bg-gold-500 transition-colors">
+                                <i data-lucide="settings" class="w-6 h-6 text-gold-600 group-hover:text-white transition-colors"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-serif text-xl font-bold text-gray-900 mb-1">Fully Customizable</h3>
+                                <p class="text-gray-600 text-sm">Every menu is tailored to your preferences, dietary needs, and event theme.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex gap-4 items-start group">
+                            <div class="w-12 h-12 bg-gold-100 rounded-full flex items-center justify-center flex-shrink-0 group-hover:bg-gold-500 transition-colors">
+                                <i data-lucide="clock" class="w-6 h-6 text-gold-600 group-hover:text-white transition-colors"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-serif text-xl font-bold text-gray-900 mb-1">Punctual & Professional</h3>
+                                <p class="text-gray-600 text-sm">We guarantee on-time delivery and seamless service from setup to cleanup.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex gap-4 items-start group">
+                            <div class="w-12 h-12 bg-gold-100 rounded-full flex items-center justify-center flex-shrink-0 group-hover:bg-gold-500 transition-colors">
+                                <i data-lucide="shield-check" class="w-6 h-6 text-gold-600 group-hover:text-white transition-colors"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-serif text-xl font-bold text-gray-900 mb-1">Certified Hygiene</h3>
+                                <p class="text-gray-600 text-sm">5-star hygiene ratings and strict food safety protocols for your peace of mind.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="relative reveal-right">
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="space-y-4 mt-8">
+                            <img src="https://kimi-web-img.moonshot.cn/img/thumbs.dreamstime.com/d285a412545c833465d402205a7f7c19847edf9a.jpg" 
+                                 alt="Chef at work" 
+                                 class="w-full h-64 object-cover rounded-sm shadow-lg">
+                            <img src="https://kimi-web-img.moonshot.cn/img/www.bonsoircaterers.com/9fc6461cf7a33026755893e19fc778880709c763.jpg" 
+                                 alt="Food presentation" 
+                                 class="w-full h-48 object-cover rounded-sm shadow-lg">
+                        </div>
+                        <div class="space-y-4">
+                            <img src="https://kimi-web-img.moonshot.cn/img/images.squarespace-cdn.com/1d25272470451c0c6e8e18b9793518d1f8c98c2d.jpg" 
+                                 alt="Plated dish" 
+                                 class="w-full h-48 object-cover rounded-sm shadow-lg">
+                            <img src="https://kimi-web-img.moonshot.cn/img/www.theplatteringco.com/ba4020914694d2828c5f05d064ff38d466b23365.webp" 
+                                 alt="Buffet setup" 
+                                 class="w-full h-64 object-cover rounded-sm shadow-lg">
+                        </div>
+                    </div>
+                    <div class="absolute -z-10 top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[120%] h-[120%] bg-gold-100/30 rounded-full blur-3xl"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="py-24 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 lg:px-12">
+            <div class="text-center mb-16 reveal-up">
+                <p class="text-gold-600 text-sm tracking-[0.3em] uppercase font-semibold mb-4">Investment</p>
+                <h2 class="font-serif text-4xl md:text-5xl text-gray-900 font-bold mb-4">Pricing Packages</h2>
+                <div class="w-24 h-1 bg-gold-400 mx-auto mb-6"></div>
+                <p class="text-gray-600 max-w-2xl mx-auto">Transparent pricing for exceptional quality. All packages include service staff, setup, and cleanup.</p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                <!-- Silver Package -->
+                <div class="bg-white p-8 rounded-sm shadow-lg border border-gray-200 hover:border-gold-400 transition-all hover-lift reveal-up">
+                    <div class="text-center mb-8">
+                        <h3 class="font-serif text-2xl font-bold text-gray-900 mb-2">Silver</h3>
+                        <p class="text-gray-500 text-sm mb-4">Perfect for intimate gatherings</p>
+                        <div class="flex items-baseline justify-center gap-1">
+                            <span class="text-3xl font-serif text-gray-900">$</span>
+                            <span class="text-5xl font-serif text-gray-900 font-bold">65</span>
+                            <span class="text-gray-500">/person</span>
+                        </div>
+                    </div>
+                    
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-center gap-3 text-gray-600">
+                            <i data-lucide="check" class="w-5 h-5 text-gold-500"></i>
+                            <span>3-Course Menu</span>
+                        </li>
+                        <li class="flex items-center gap-3 text-gray-600">
+                            <i data-lucide="check" class="w-5 h-5 text-gold-500"></i>
+                            <span>2 Starter Options</span>
+                        </li>
+                        <li class="flex items-center gap-3 text-gray-600">
+                            <i data-lucide="check" class="w-5 h-5 text-gold-500"></i>
+                            <span>3 Main Course Choices</span>
+                        </li>
+                        <li class="flex items-center gap-3 text-gray-600">
+                            <i data-lucide="check" class="w-5 h-5 text-gold-500"></i>
+                            <span>Standard Beverage Package</span>
+                        </li>
+                        <li class="flex items-center gap-3 text-gray-600">
+                            <i data-lucide="check" class="w-5 h-5 text-gold-500"></i>
+                            <span>Basic Table Settings</span>
+                        </li>
+                    </ul>
+                    
+                    <button onclick="selectPackage('Silver')" class="w-full py-3 border-2 border-gold-500 text-gold-600 font-semibold rounded-sm hover:bg-gold-500 hover:text-white transition-all">
+                        Select Package
+                    </button>
+                </div>
+                
+                <!-- Gold Package -->
+                <div class="bg-burgundy-950 p-8 rounded-sm shadow-2xl border-2 border-gold-400 transform scale-105 relative reveal-up" style="transition-delay: 0.1s">
+                    <div class="absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-gold-500 text-black px-4 py-1 text-sm font-bold uppercase tracking-wider rounded-sm">
+                        Most Popular
+                    </div>
+                    
+                    <div class="text-center mb-8">
+                        <h3 class="font-serif text-2xl font-bold text-gold-100 mb-2">Gold</h3>
+                        <p class="text-gold-200/70 text-sm mb-4">Ideal for weddings & corporate</p>
+                        <div class="flex items-baseline justify-center gap-1">
+                            <span class="text-3xl font-serif text-gold-400">$</span>
+                            <span class="text-5xl font-serif text-gold-400 font-bold">95</span>
+                            <span class="text-gold-200/70">/person</span>
+                        </div>
+                    </div>
+                    
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-center gap-3 text-gold-100">
+                            <i data-lucide="check" class="w-5 h-5 text-gold-400"></i>
+                            <span>4-Course Gourmet Menu</span>
+                        </li>
+                        <li class="flex items-center gap-3 text-gold-100">
+                            <i data-lucide="check" class="w-5 h-5 text-gold-400"></i>
+                            <span>4 Starter Options</span>
+                        </li>
+                        <li class="flex items-center gap-3 text-gold-100">
+                            <i data-lucide="check" class="w-5 h-5 text-gold-400"></i>
+                            <span>5 Main Course Choices</span>
+                        </li>
+                        <li class="flex items-center gap-3 text-gold-100">
+                            <i data-lucide="check" class="w-5 h-5 text-gold-400"></i>
+                            <span>Premium Bar Service</span>
+                        </li>
+                        <li class="flex items-center gap-3 text-gold-100">
+                            <i data-lucide="check" class="w-5 h-5 text-gold-400"></i>
+                            <span>Elegant Table Settings</span>
+                        </li>
+                        <li class="flex items-center gap-3 text-gold-100">
+                            <i data-lucide="check" class="w-5 h-5 text-gold-400"></i>
+                            <span>Event Coordinator</span>
+                        </li>
+                    </ul>
+                    
+                    <button onclick="selectPackage('Gold')" class="w-full py-3 bg-gold-500 text-black font-semibold rounded-sm hover:bg-gold-400 transition-all">
+                        Select Package
+                    </button>
+                </div>
+                
+                <!-- Platinum Package -->
+                <div class="bg-white p-8 rounded-sm shadow-lg border border-gray-200 hover:border-gold-400 transition-all hover-lift reveal-up" style="transition-delay: 0.2s">
+                    <div class="text-center mb-8">
+                        <h3 class="font-serif text-2xl font-bold text-gray-900 mb-2">Platinum</h3>
+                        <p class="text-gray-500 text-sm mb-4">The ultimate luxury experience</p>
+                        <div class="flex items-baseline justify-center gap-1">
+                            <span class="text-3xl font-serif text-gray-900">$</span>
+                            <span class="text-5xl font-serif text-gray-900 font-bold">150</span>
+                            <span class="text-gray-500">/person</span>
+                        </div>
+                    </div>
+                    
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-center gap-3 text-gray-600">
+                            <i data-lucide="check" class="w-5 h-5 text-gold-500"></i>
+                            <span>5-Course Tasting Menu</span>
+                        </li>
+                        <li class="flex items-center gap-3 text-gray-600">
+                            <i data-lucide="check" class="w-5 h-5 text-gold-500"></i>
+                            <span>Unlimited Starters</span>
+                        </li>
+                        <li class="flex items-center gap-3 text-gray-600">
+                            <i data-lucide="check" class="w-5 h-5 text-gold-500"></i>
+                            <span>Custom Menu Design</span>
+                        </li>
+                        <li class="flex items-center gap-3 text-gray-600">
+                            <i data-lucide="check" class="w-5 h-5 text-gold-500"></i>
+                            <span>Premium Open Bar</span>
+                        </li>
+                        <li class="flex items-center gap-3 text-gray-600">
+                            <i data-lucide="check" class="w-5 h-5 text-gold-500"></i>
+                            <span>Luxury Linens & China</span>
+                        </li>
+                        <li class="flex items-center gap-3 text-gray-600">
+                            <i data-lucide="check" class="w-5 h-5 text-gold-500"></i>
+                            <span>Dedicated Event Manager</span>
+                        </li>
+                    </ul>
+                    
+                    <button onclick="selectPackage('Platinum')" class="w-full py-3 border-2 border-gold-500 text-gold-600 font-semibold rounded-sm hover:bg-gold-500 hover:text-white transition-all">
+                        Select Package
+                    </button>
+                </div>
+            </div>
+            
+            <p class="text-center text-gray-500 text-sm mt-8">* Minimum guest count of 20 applies. Custom quotes available for larger events.</p>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="py-24 bg-burgundy-950 relative overflow-hidden">
+        <div class="absolute inset-0 opacity-20">
+            <img src="https://kimi-web-img.moonshot.cn/img/brownbrotherscatering.com/87283ea5cd0ad5a9f493d360df80981bc0e73ffe.jpg" 
+                 alt="Background" 
+                 class="w-full h-full object-cover">
+        </div>
+        
+        <div class="max-w-7xl mx-auto px-4 lg:px-12 relative z-10">
+            <div class="text-center mb-16 reveal-up">
+                <p class="text-gold-400 text-sm tracking-[0.3em] uppercase font-semibold mb-4">Testimonials</p>
+                <h2 class="font-serif text-4xl md:text-5xl text-white font-bold mb-4">What Our Clients Say</h2>
+                <div class="w-24 h-1 bg-gold-400 mx-auto"></div>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="testimonial-card p-8 rounded-sm reveal-up">
+                    <div class="flex gap-1 mb-4">
+                        <i data-lucide="star" class="w-5 h-5 text-gold-400 fill-gold-400"></i>
+                        <i data-lucide="star" class="w-5 h-5 text-gold-400 fill-gold-400"></i>
+                        <i data-lucide="star" class="w-5 h-5 text-gold-400 fill-gold-400"></i>
+                        <i data-lucide="star" class="w-5 h-5 text-gold-400 fill-gold-400"></i>
+                        <i data-lucide="star" class="w-5 h-5 text-gold-400 fill-gold-400"></i>
+                    </div>
+                    <p class="text-white/80 mb-6 italic leading-relaxed">
+                        "MARINA'S KITCHEN made our wedding day absolutely magical. The food was exquisite, and the presentation was Instagram-worthy. Our guests are still talking about the lamb rack six months later!"
+                    </p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-gold-500 rounded-full flex items-center justify-center text-black font-bold font-serif text-xl">
+                            S
+                        </div>
+                        <div>
+                            <p class="text-white font-semibold">Sarah & Michael</p>
+                            <p class="text-gold-400 text-sm">Wedding Reception</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card p-8 rounded-sm reveal-up" style="transition-delay: 0.1s">
+                    <div class="flex gap-1 mb-4">
+                        <i data-lucide="star" class="w-5 h-5 text-gold-400 fill-gold-400"></i>
+                        <i data-lucide="star" class="w-5 h-5 text-gold-400 fill-gold-400"></i>
+                        <i data-lucide="star" class="w-5 h-5 text-gold-400 fill-gold-400"></i>
+                        <i data-lucide="star" class="w-5 h-5 text-gold-400 fill-gold-400"></i>
+                        <i data-lucide="star" class="w-5 h-5 text-gold-400 fill-gold-400"></i>
+                    </div>
+                    <p class="text-white/80 mb-6 italic leading-relaxed">
+                        "We hired them for our annual corporate gala, and they exceeded every expectation. Professional, punctual, and the custom menu they designed perfectly matched our brand's sophistication."
+                    </p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-gold-500 rounded-full flex items-center justify-center text-black font-bold font-serif text-xl">
+                            J
+                        </div>
+                        <div>
+                            <p class="text-white font-semibold">James Richardson</p>
+                            <p class="text-gold-400 text-sm">CEO, TechVentures Inc.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card p-8 rounded-sm reveal-up" style="transition-delay: 0.2s">
+                    <div class="flex gap-1 mb-4">
+                        <i data-lucide="star" class="w-5 h-5 text-gold-400 fill-gold-400"></i>
+                        <i data-lucide="star" class="w-5 h-5 text-gold-400 fill-gold-400"></i>
+                        <i data-lucide="star" class="w-5 h-5 text-gold-400 fill-gold-400"></i>
+                        <i data-lucide="star" class="w-5 h-5 text-gold-400 fill-gold-400"></i>
+                        <i data-lucide="star" class="w-5 h-5 text-gold-400 fill-gold-400"></i>
+                    </div>
+                    <p class="text-white/80 mb-6 italic leading-relaxed">
+                        "The attention to detail was incredible. They accommodated every dietary restriction without compromising on flavor. The dessert table was a work of art. Simply the best in the business!"
+                    </p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-gold-500 rounded-full flex items-center justify-center text-black font-bold font-serif text-xl">
+                            E
+                        </div>
+                        <div>
+                            <p class="text-white font-semibold">Emma Thompson</p>
+                            <p class="text-gold-400 text-sm">50th Birthday Celebration</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 lg:px-12">
+            <div class="text-center mb-16 reveal-up">
+                <p class="text-gold-600 text-sm tracking-[0.3em] uppercase font-semibold mb-4">Portfolio</p>
+                <h2 class="font-serif text-4xl md:text-5xl text-gray-900 font-bold mb-4">Event Gallery</h2>
+                <div class="w-24 h-1 bg-gold-400 mx-auto"></div>
+            </div>
+            
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 auto-rows-[200px]">
+                <div class="col-span-2 row-span-2 relative group overflow-hidden rounded-sm cursor-pointer reveal-up">
+                    <img src="https://kimi-web-img.moonshot.cn/img/brownbrotherscatering.com/87283ea5cd0ad5a9f493d360df80981bc0e73ffe.jpg" 
+                         alt="Wedding Setup" 
+                         class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                        <span class="text-white font-serif text-2xl italic">Wedding Reception</span>
+                    </div>
+                </div>
+                
+                <div class="relative group overflow-hidden rounded-sm cursor-pointer reveal-up">
+                    <img src="https://kimi-web-img.moonshot.cn/img/images.squarespace-cdn.com/1d25272470451c0c6e8e18b9793518d1f8c98c2d.jpg" 
+                         alt="Plated Dish" 
+                         class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                        <i data-lucide="zoom-in" class="w-8 h-8 text-white"></i>
+                    </div>
+                </div>
+                
+                <div class="relative group overflow-hidden rounded-sm cursor-pointer reveal-up">
+                    <img src="https://kimi-web-img.moonshot.cn/img/www.bonsoircaterers.com/9fc6461cf7a33026755893e19fc778880709c763.jpg" 
+                         alt="Buffet" 
+                         class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                        <i data-lucide="zoom-in" class="w-8 h-8 text-white"></i>
+                    </div>
+                </div>
+                
+                <div class="col-span-2 relative group overflow-hidden rounded-sm cursor-pointer reveal-up">
+                    <img src="https://kimi-web-img.moonshot.cn/img/www.cookedgoosecatering.com/ba941265a5d224a848acab0c64a175e4030cfadf.jpg" 
+                         alt="Corporate Event" 
+                         class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                        <span class="text-white font-serif text-2xl italic">Corporate Gala</span>
+                    </div>
+                </div>
+                
+                <div class="relative group overflow-hidden rounded-sm cursor-pointer reveal-up">
+                    <img src="https://kimi-web-img.moonshot.cn/img/img1.wsimg.com/c44263f62f34453885fcdc261d986c8f65b78014.png" 
+                         alt="Dessert" 
+                         class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                        <i data-lucide="zoom-in" class="w-8 h-8 text-white"></i>
+                    </div>
+                </div>
+                
+                <div class="relative group overflow-hidden rounded-sm cursor-pointer reveal-up">
+                    <img src="https://kimi-web-img.moonshot.cn/img/thumbs.dreamstime.com/d285a412545c833465d402205a7f7c19847edf9a.jpg" 
+                         alt="Chef" 
+                         class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                        <span class="text-white font-serif text-lg italic">Our Kitchen</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="py-24 bg-gray-50">
+        <div class="max-w-4xl mx-auto px-4 lg:px-12">
+            <div class="text-center mb-16 reveal-up">
+                <p class="text-gold-600 text-sm tracking-[0.3em] uppercase font-semibold mb-4">FAQ</p>
+                <h2 class="font-serif text-4xl md:text-5xl text-gray-900 font-bold mb-4">Common Questions</h2>
+                <div class="w-24 h-1 bg-gold-400 mx-auto"></div>
+            </div>
+            
+            <div class="space-y-4" id="faq-container">
+                <div class="bg-white rounded-sm shadow-sm border border-gray-200 overflow-hidden reveal-up">
+                    <button class="w-full px-6 py-4 text-left flex justify-between items-center hover:bg-gray-50 transition-colors" onclick="toggleFaq(this)">
+                        <span class="font-serif text-lg font-semibold text-gray-900">How far in advance should I book your services?</span>
+                        <i data-lucide="chevron-down" class="w-5 h-5 text-gold-500 transform transition-transform duration-300"></i>
+                    </button>
+                    <div class="px-6 pb-4 hidden text-gray-600 leading-relaxed">
+                        We recommend booking at least 3-6 months in advance for weddings and large corporate events. For smaller private parties, 4-6 weeks notice is usually sufficient. However, we do accommodate last-minute requests when possible, so please don't hesitate to reach out!
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-sm shadow-sm border border-gray-200 overflow-hidden reveal-up">
+                    <button class="w-full px-6 py-4 text-left flex justify-between items-center hover:bg-gray-50 transition-colors" onclick="toggleFaq(this)">
+                        <span class="font-serif text-lg font-semibold text-gray-900">Do you accommodate dietary restrictions and allergies?</span>
+                        <i data-lucide="chevron-down" class="w-5 h-5 text-gold-500 transform transition-transform duration-300"></i>
+                    </button>
+                    <div class="px-6 pb-4 hidden text-gray-600 leading-relaxed">
+                        Absolutely! We specialize in creating inclusive menus that cater to all dietary needs including vegetarian, vegan, gluten-free, dairy-free, nut-free, and halal/kosher requirements. Our chefs are trained in cross-contamination prevention to ensure safety for guests with severe allergies.
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-sm shadow-sm border border-gray-200 overflow-hidden reveal-up">
+                    <button class="w-full px-6 py-4 text-left flex justify-between items-center hover:bg-gray-50 transition-colors" onclick="toggleFaq(this)">
+                        <span class="font-serif text-lg font-semibold text-gray-900">What is included in your catering packages?</span>
+                        <i data-lucide="chevron-down" class="w-5 h-5 text-gold-500 transform transition-transform duration-300"></i>
+                    </button>
+                    <div class="px-6 pb-4 hidden text-gray-600 leading-relaxed">
+                        All packages include menu consultation, food preparation, delivery, professional service staff, setup, and cleanup. Tableware, linens, and bar service are included based on your selected package. We also provide tasting sessions for events over 50 guests.
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-sm shadow-sm border border-gray-200 overflow-hidden reveal-up">
+                    <button class="w-full px-6 py-4 text-left flex justify-between items-center hover:bg-gray-50 transition-colors" onclick="toggleFaq(this)">
+                        <span class="font-serif text-lg font-semibold text-gray-900">Can I customize the menu for my event?</span>
+                        <i data-lucide="chevron-down" class="w-5 h-5 text-gold-500 transform transition-transform duration-300"></i>
+                    </button>
+                    <div class="px-6 pb-4 hidden text-gray-600 leading-relaxed">
+                        Yes! While we offer curated packages, we love creating custom menus that reflect your personal taste and event theme. Our chefs will work with you to design a unique culinary experience, incorporating family recipes, cultural traditions, or specific cuisine preferences.
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-sm shadow-sm border border-gray-200 overflow-hidden reveal-up">
+                    <button class="w-full px-6 py-4 text-left flex justify-between items-center hover:bg-gray-50 transition-colors" onclick="toggleFaq(this)">
+                        <span class="font-serif text-lg font-semibold text-gray-900">What areas do you service?</span>
+                        <i data-lucide="chevron-down" class="w-5 h-5 text-gold-500 transform transition-transform duration-300"></i>
+                    </button>
+                    <div class="px-6 pb-4 hidden text-gray-600 leading-relaxed">
+                        We primarily serve the metropolitan area and surrounding suburbs within a 50-mile radius. For destination weddings or events outside this area, additional travel fees may apply. Contact us for specific location inquiries.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-24 bg-burgundy-950 relative">
+        <div class="max-w-7xl mx-auto px-4 lg:px-12">
+            <div class="grid lg:grid-cols-2 gap-16">
+                <div class="reveal-left">
+                    <p class="text-gold-400 text-sm tracking-[0.3em] uppercase font-semibold mb-4">Get In Touch</p>
+                    <h2 class="font-serif text-4xl md:text-5xl text-white font-bold mb-6">Book Your Consultation</h2>
+                    <p class="text-white/70 mb-8 leading-relaxed">
+                        Ready to create something extraordinary? Fill out the form and our event specialists will contact you within 24 hours to discuss your vision.
+                    </p>
+                    
+                    <div class="space-y-6 mb-8">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 bg-gold-500/20 rounded-full flex items-center justify-center">
+                                <i data-lucide="map-pin" class="w-6 h-6 text-gold-400"></i>
+                            </div>
+                            <div>
+                                <p class="text-white font-semibold">Visit Us</p>
+                                <p class="text-white/60">Nairobi,Kenya</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 bg-gold-500/20 rounded-full flex items-center justify-center">
+                                <i data-lucide="phone" class="w-6 h-6 text-gold-400"></i>
+                            </div>
+                            <div>
+                                <p class="text-white font-semibold">Call Us</p>
+                                <p class="text-white/60">+2547 292 90684
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 bg-gold-500/20 rounded-full flex items-center justify-center">
+                                <i data-lucide="mail" class="w-6 h-6 text-gold-400"></i>
+                            </div>
+                            <div>
+                                <p class="text-white font-semibold">Email Us</p>
+                                <p class="text-white/60">catekemmy03@gmail.com</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white/5 p-8 rounded-sm border border-gold-500/20 reveal-right">
+                    <form id="booking-form" class="space-y-6" onsubmit="handleSubmit(event)">
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-white/80 text-sm mb-2 font-medium">Full Name *</label>
+                                <input type="text" required class="input-field w-full px-4 py-3 rounded-sm text-white placeholder-white/30" placeholder="enter your name">
+                            </div>
+                            <div>
+                                <label class="block text-white/80 text-sm mb-2 font-medium">Email Address *</label>
+                                <input type="email" required class="input-field w-full px-4 py-3 rounded-sm text-white placeholder-white/30" placeholder="enter your email">
+                            </div>
+                        </div>
+                        
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-white/80 text-sm mb-2 font-medium">Phone Number *</label>
+                                <input type="tel" required class="input-field w-full px-4 py-3 rounded-sm text-white placeholder-white/30" placeholder="enter contact details">
+                            </div>
+                            <div>
+                                <label class="block text-white/80 text-sm mb-2 font-medium">Event Type *</label>
+                                <select required class="input-field w-full px-4 py-3 rounded-sm text-white bg-transparent">
+                                    <option value="" class="bg-burgundy-900">Select Event Type</option>
+                                    <option value="wedding" class="bg-burgundy-900">Wedding</option>
+                                    <option value="corporate" class="bg-burgundy-900">Corporate Event</option>
+                                    <option value="private" class="bg-burgundy-900">Private Party</option>
+                                    <option value="bbq" class="bg-burgundy-900">Outdoor/BBQ</option>
+                                    <option value="other" class="bg-burgundy-900">Other</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-white/80 text-sm mb-2 font-medium">Event Date *</label>
+                                <input type="date" required class="input-field w-full px-4 py-3 rounded-sm text-white">
+                            </div>
+                            <div>
+                                <label class="block text-white/80 text-sm mb-2 font-medium">Guest Count *</label>
+                                <input type="number" required min="10" class="input-field w-full px-4 py-3 rounded-sm text-white placeholder-white/30" placeholder="Approximate number">
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-white/80 text-sm mb-2 font-medium">Selected Package</label>
+                            <select id="package-select" class="input-field w-full px-4 py-3 rounded-sm text-white bg-transparent">
+                                <option value="" class="bg-burgundy-900">Not sure yet / Custom quote</option>
+                                <option value="Silver" class="bg-burgundy-900">Silver Package ($65/person)</option>
+                                <option value="Gold" class="bg-burgundy-900">Gold Package ($95/person)</option>
+                                <option value="Platinum" class="bg-burgundy-900">Platinum Package ($150/person)</option>
+                            </select>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-white/80 text-sm mb-2 font-medium">Additional Message</label>
+                            <textarea rows="4" class="input-field w-full px-4 py-3 rounded-sm text-white placeholder-white/30" placeholder="Tell us about your vision, dietary requirements, or any special requests..."></textarea>
+                        </div>
+                        
+                        <button type="submit" class="w-full py-4 bg-gold-500 text-black font-bold text-lg rounded-sm hover:bg-gold-400 transition-all transform hover:scale-[1.02] flex items-center justify-center gap-2">
+                            <span>Request Consultation</span>
+                            <i data-lucide="send" class="w-5 h-5"></i>
+                        </button>
+                        
+                        <p class="text-white/40 text-xs text-center">We respect your privacy. Your information will never be shared.</p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black text-white py-12 border-t border-gold-500/20">
+        <div class="max-w-7xl mx-auto px-4 lg:px-12">
+            <div class="grid md:grid-cols-4 gap-8 mb-8">
+                <div class="col-span-2">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 border-2 border-gold-400 rounded-full flex items-center justify-center">
+                            <i data-lucide="crown" class="w-5 h-5 text-gold-400"></i>
+                        </div>
+                        <div>
+                            <span class="font-serif text-xl font-bold tracking-wider">MARINA'S KITCHEN</span>
+                            <span class="block text-xs text-gold-400 tracking-[0.3em] uppercase">Catering</span>
+                        </div>
+                    </div>
+                    <p class="text-gray-400 text-sm leading-relaxed max-w-md">
+                        Elevating events through exceptional culinary experiences. Premium catering services for weddings, corporate events, and private celebrations.
+                    </p>
+                </div>
+                
+                <div>
+                    <h4 class="font-serif text-lg font-bold mb-4 text-gold-400">Quick Links</h4>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><a href="#about" class="hover:text-gold-400 transition-colors">About Us</a></li>
+                        <li><a href="#services" class="hover:text-gold-400 transition-colors">Services</a></li>
+                        <li><a href="#menu" class="hover:text-gold-400 transition-colors">Menu</a></li>
+                        <li><a href="#pricing" class="hover:text-gold-400 transition-colors">Pricing</a></li>
+                        <li><a href="#contact" class="hover:text-gold-400 transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-serif text-lg font-bold mb-4 text-gold-400">Legal</h4>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><a href="#" class="hover:text-gold-400 transition-colors">Privacy Policy</a></li>
+                        <li><a href="#" class="hover:text-gold-400 transition-colors">Terms of Service</a></li>
+                        <li><a href="#" class="hover:text-gold-400 transition-colors">Cancellation Policy</a></li>
+                        <li><a href="#" class="hover:text-gold-400 transition-colors">Food Safety</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-gray-500 text-sm">&copy; 2026 MARINA'S KITCHEN. All rights reserved.</p>
+                <div class="flex gap-6 text-sm text-gray-500">
+                    <span>Designed with excellence</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Float Button -->
+    <a href="https://wa.me/+25429290687" target="_blank" 
+       class="whatsapp-float fixed bottom-6 right-6 z-50 bg-green-500 text-white p-4 rounded-full shadow-2xl hover:bg-green-600 transition-all hover:scale-110 flex items-center gap-2 group">
+        <i data-lucide="message-circle" class="w-6 h-6"></i>
+        <span class="max-w-0 overflow-hidden group-hover:max-w-xs transition-all duration-300 whitespace-nowrap font-semibold">Quick Chat</span>
+    </a>
+
+    <!-- Success Modal -->
+    <div id="success-modal" class="fixed inset-0 z-[60] hidden items-center justify-center bg-black/80 backdrop-blur-sm">
+        <div class="bg-white p-8 rounded-sm max-w-md mx-4 text-center transform scale-95 opacity-0 transition-all duration-300" id="modal-content">
+            <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                <i data-lucide="check-circle" class="w-8 h-8 text-green-600"></i>
+            </div>
+            <h3 class="font-serif text-2xl font-bold text-gray-900 mb-2">Thank You!</h3>
+            <p class="text-gray-600 mb-6">Your consultation request has been received. Our team will contact you within 24 hours to discuss your event.</p>
+            <button onclick="closeModal()" class="px-6 py-3 bg-gold-500 text-black font-semibold rounded-sm hover:bg-gold-400 transition-all">
+                Close
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+        
+        // Remove loader
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('loader').classList.add('hidden');
+                initAnimations();
+            }, 1000);
+        });
+        
+        // GSAP Animations
+        function initAnimations() {
+            gsap.registerPlugin(ScrollTrigger);
+            
+            // Hero animations
+            gsap.to("#hero-subtitle", { opacity: 1, y: 0, duration: 1, delay: 0.5 });
+            gsap.to("#hero-title", { opacity: 1, y: 0, duration: 1, delay: 0.7 });
+            gsap.to("#hero-text", { opacity: 1, y: 0, duration: 1, delay: 0.9 });
+            gsap.to("#hero-buttons", { opacity: 1, y: 0, duration: 1, delay: 1.1 });
+            
+            // Parallax hero image
+            gsap.to("#hero-image", {
+                scrollTrigger: {
+                    trigger: "body",
+                    start: "top top",
+                    end: "bottom top",
+                    scrub: true
+                },
+                y: 200,
+                scale: 1.2
+            });
+            
+            // Reveal animations
+            const revealElements = document.querySelectorAll('.reveal-up, .reveal-left, .reveal-right');
+            
+            revealElements.forEach((element) => {
+                const direction = element.classList.contains('reveal-left') ? { x: -50 } : 
+                                 element.classList.contains('reveal-right') ? { x: 50 } : { y: 50 };
+                
+                gsap.fromTo(element, 
+                    { opacity: 0, ...direction },
+                    {
+                        opacity: 1,
+                        x: 0,
+                        y: 0,
+                        duration: 1,
+                        ease: "power3.out",
+                        scrollTrigger: {
+                            trigger: element,
+                            start: "top 85%",
+                            toggleActions: "play none none reverse"
+                        }
+                    }
+                );
+            });
+        }
+        
+        // Navigation scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('nav-scrolled');
+            } else {
+                navbar.classList.remove('nav-scrolled');
+            }
+        });
+        
+        // Mobile menu toggle
+        document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        });
+        
+        // Menu filtering
+        function filterMenu(category) {
+            // Update buttons
+            document.querySelectorAll('.menu-filter').forEach(btn => {
+                if (btn.dataset.category === category) {
+                    btn.classList.add('bg-gold-500', 'text-black');
+                    btn.classList.remove('text-gold-400');
+                } else {
+                    btn.classList.remove('bg-gold-500', 'text-black');
+                    btn.classList.add('text-gold-400');
+                }
+            });
+            
+            // Filter items with animation
+            const items = document.querySelectorAll('.menu-item');
+            items.forEach(item => {
+                if (item.dataset.category === category) {
+                    item.classList.remove('hidden');
+                    gsap.fromTo(item, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.5 });
+                } else {
+                    item.classList.add('hidden');
+                }
+            });
+        }
+        
+        // FAQ toggle
+        function toggleFaq(button) {
+            const content = button.nextElementSibling;
+            const icon = button.querySelector('svg');
+            
+            if (content.classList.contains('hidden')) {
+                content.classList.remove('hidden');
+                icon.style.transform = 'rotate(180deg)';
+                button.classList.add('bg-gray-50');
+            } else {
+                content.classList.add('hidden');
+                icon.style.transform = 'rotate(0deg)';
+                button.classList.remove('bg-gray-50');
+            }
+        }
+        
+        // Package selection
+        function selectPackage(packageName) {
+            document.getElementById('package-select').value = packageName;
+            document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        // Form submission (opens email client with prefilled message)
+        function handleSubmit(e) {
+            e.preventDefault();
+            const form = e.target;
+            const name = form.querySelector('input[type="text"]').value;
+            const email = form.querySelector('input[type="email"]').value;
+            const phone = form.querySelector('input[type="tel"]').value;
+            const eventType = form.querySelector('select').value;
+            const date = form.querySelector('input[type="date"]').value;
+            const guests = form.querySelector('input[type="number"]').value;
+            const packageOpt = document.getElementById('package-select').value;
+            const message = form.querySelector('textarea').value;
+
+            const subject = encodeURIComponent('Consultation Booking Request from ' + name);
+            const body = encodeURIComponent(
+                `Name: ${name}\nEmail: ${email}\nPhone: ${phone}\nEvent Type: ${eventType}\nEvent Date: ${date}\nGuest Count: ${guests}\nPackage: ${packageOpt}\nMessage: ${message}`
+            );
+
+            // redirect to user's email client
+            window.location.href = `mailto:catekemmy03@gmail.com?subject=${subject}&body=${body}`;
+
+            // reset form after initiating mailto
+            form.reset();
+        }
+        
+        function closeModal() {
+            const modal = document.getElementById('success-modal');
+            const content = document.getElementById('modal-content');
+            
+            content.classList.remove('scale-100', 'opacity-100');
+            content.classList.add('scale-95', 'opacity-0');
+            
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }, 300);
+        }
+        
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    // Close mobile menu if open
+                    document.getElementById('mobile-menu').classList.add('hidden');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
